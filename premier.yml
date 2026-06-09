@@ -1,0 +1,27 @@
+# Le nom de votre workflow qui apparaîtra sur GitHub
+name: Mon Premier Workflow
+
+# 1. Quand est-ce que le workflow se déclenche ?
+# Ici, il se lance à chaque fois que vous faites un "git push"
+on: [push]
+
+# 2. Qu'est-ce que le workflow doit faire ?
+jobs:
+  bonjour-github:
+    # On demande à GitHub de nous prêter une machine virtuelle Ubuntu toute neuve
+    runs-on: ubuntu-latest
+
+    # La liste des actions à exécuter sur cette machine
+    steps:
+      # Étape 1 : Donner un nom à l'affichage
+      - name: Dire bonjour
+        # La commande Linux à exécuter dans la machine
+        run: echo "Hello World ! Mon premier workflow fonctionne 🎉"
+
+      # Étape 2 : Afficher des informations sur la machine de GitHub
+      - name: Inspecter la machine GitHub
+        run: |
+          echo "La machine tourne sous :"
+          lsb_release -a
+          echo "Version de Python installée :"
+          python3 --version
